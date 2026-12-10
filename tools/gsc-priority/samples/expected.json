@@ -1,0 +1,226 @@
+{
+  "version": "1.0.0",
+  "rows": [
+    {
+      "url": "https://sample.example/seo-guide",
+      "current": {
+        "clicks": 10,
+        "impressions": 1000,
+        "ctr": 0.01,
+        "position": 8.0
+      },
+      "previous": {
+        "clicks": 40,
+        "impressions": 2000,
+        "ctr": 0.02,
+        "position": 5.0
+      },
+      "comparison": {
+        "clicks_delta": -30,
+        "impressions_delta": -1000,
+        "clicks_daily_change_pct": -50.0,
+        "impressions_daily_change_pct": 0.0,
+        "ctr_change_pp": -1.0,
+        "position_change": 3.0
+      },
+      "status": "candidate",
+      "score": 90.0,
+      "score_parts": {
+        "exposure": 30.0,
+        "ctr_review": 30,
+        "rank_review": 15,
+        "decline_review": 15
+      },
+      "reasons": [
+        "表示回数1000・クリック数10・CTR 1.00%・平均掲載順位8",
+        "平均掲載順位10以内かつCTRが設定基準2%未満。クエリの意図とタイトル・検索結果の表示を確認",
+        "平均掲載順位4〜20。ページ別クエリを確認し、回答不足・情報の古さ・内部リンクを点検",
+        "1日あたりクリック数が前期比-50%。需要・順位・CTRの変化を切り分け"
+      ],
+      "notes": []
+    },
+    {
+      "url": "https://sample.example/new-in-export",
+      "current": {
+        "clicks": 5,
+        "impressions": 500,
+        "ctr": 0.01,
+        "position": 9.0
+      },
+      "previous": null,
+      "comparison": null,
+      "status": "candidate",
+      "score": 71.99,
+      "score_parts": {
+        "exposure": 26.99,
+        "ctr_review": 30,
+        "rank_review": 15,
+        "decline_review": 0
+      },
+      "reasons": [
+        "表示回数500・クリック数5・CTR 1.00%・平均掲載順位9",
+        "平均掲載順位10以内かつCTRが設定基準2%未満。クエリの意図とタイトル・検索結果の表示を確認",
+        "平均掲載順位4〜20。ページ別クエリを確認し、回答不足・情報の古さ・内部リンクを点検"
+      ],
+      "notes": [
+        "片方の期間が欠損・不正のため比較不能です。欠落をゼロとは扱いません"
+      ]
+    },
+    {
+      "url": "https://sample.example/content-plan",
+      "current": {
+        "clicks": 60,
+        "impressions": 2000,
+        "ctr": 0.03,
+        "position": 12.0
+      },
+      "previous": {
+        "clicks": 100,
+        "impressions": 4000,
+        "ctr": 0.025,
+        "position": 13.0
+      },
+      "comparison": {
+        "clicks_delta": -40,
+        "impressions_delta": -2000,
+        "clicks_daily_change_pct": 20.0,
+        "impressions_daily_change_pct": 0.0,
+        "ctr_change_pp": 0.5,
+        "position_change": -1.0
+      },
+      "status": "candidate",
+      "score": 48.01,
+      "score_parts": {
+        "exposure": 33.01,
+        "ctr_review": 0,
+        "rank_review": 15,
+        "decline_review": 0
+      },
+      "reasons": [
+        "表示回数2000・クリック数60・CTR 3.00%・平均掲載順位12",
+        "平均掲載順位4〜20。ページ別クエリを確認し、回答不足・情報の古さ・内部リンクを点検"
+      ],
+      "notes": []
+    },
+    {
+      "url": "https://sample.example/wordpress-care",
+      "current": {
+        "clicks": 80,
+        "impressions": 1000,
+        "ctr": 0.08,
+        "position": 2.0
+      },
+      "previous": {
+        "clicks": 140,
+        "impressions": 2000,
+        "ctr": 0.07,
+        "position": 2.0
+      },
+      "comparison": {
+        "clicks_delta": -60,
+        "impressions_delta": -1000,
+        "clicks_daily_change_pct": 14.29,
+        "impressions_daily_change_pct": 0.0,
+        "ctr_change_pp": 1.0,
+        "position_change": 0.0
+      },
+      "status": "monitor",
+      "score": 30.0,
+      "score_parts": {
+        "exposure": 30.0,
+        "ctr_review": 0,
+        "rank_review": 0,
+        "decline_review": 0
+      },
+      "reasons": [
+        "表示回数1000・クリック数80・CTR 8.00%・平均掲載順位2",
+        "設定した見直し条件に該当しません。改善不要との断定ではありません"
+      ],
+      "notes": []
+    },
+    {
+      "url": "https://sample.example/missing-clicks",
+      "current": null,
+      "previous": {
+        "clicks": 10,
+        "impressions": 1000,
+        "ctr": 0.01,
+        "position": 7.0
+      },
+      "comparison": null,
+      "status": "unknown",
+      "score": null,
+      "score_parts": null,
+      "reasons": [
+        "数値の欠損・形式不正"
+      ],
+      "notes": [
+        "片方の期間が欠損・不正のため比較不能です。欠落をゼロとは扱いません"
+      ]
+    },
+    {
+      "url": "https://sample.example/new-page",
+      "current": {
+        "clicks": 1,
+        "impressions": 20,
+        "ctr": 0.05,
+        "position": 11.0
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 10,
+        "ctr": 0.0,
+        "position": 11.0
+      },
+      "comparison": null,
+      "status": "unknown",
+      "score": null,
+      "score_parts": null,
+      "reasons": [
+        "表示回数20は最低表示回数100未満です"
+      ],
+      "notes": [
+        "片方の期間が欠損・不正のため比較不能です。欠落をゼロとは扱いません"
+      ]
+    },
+    {
+      "url": "https://sample.example/previous-only",
+      "current": null,
+      "previous": {
+        "clicks": 20,
+        "impressions": 1000,
+        "ctr": 0.02,
+        "position": 6.0
+      },
+      "comparison": null,
+      "status": "unknown",
+      "score": null,
+      "score_parts": null,
+      "reasons": [
+        "当期CSVにURLがありません。欠落をゼロとは扱いません"
+      ],
+      "notes": [
+        "片方の期間が欠損・不正のため比較不能です。欠落をゼロとは扱いません"
+      ]
+    }
+  ],
+  "summary": {
+    "candidate": 3,
+    "monitor": 1,
+    "unknown": 3
+  },
+  "options": {
+    "min_impressions": 100,
+    "ctr_threshold": 0.02,
+    "ctr_unit": "ratio",
+    "current_days": 14,
+    "previous_days": 28,
+    "same_scope": true
+  },
+  "warnings": [
+    "サンプルは架空データです。実績や成果予測ではありません。",
+    "ページ単位のCSV内だけを比較します。Search Console画面の表の出力は最大1000行で、サイト全体を網羅しない場合があります。",
+    "出力時に欠損の「~」「-」が0へ変換される場合があり、このCSVだけでは復元できません。元の画面を確認してください。",
+    "独自スコアは確認順序の目安です。Googleの評価指標・統計的有意性・改善効果を表すものではありません。"
+  ]
+}
