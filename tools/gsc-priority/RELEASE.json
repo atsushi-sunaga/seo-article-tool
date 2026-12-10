@@ -1,0 +1,26 @@
+{
+  "version": "1.0.1",
+  "x_text_sha256": "34f9de81a71e7cea407052cd6ca9bbf34b80eb0e702f9ae9f9a8c5fff7064210",
+  "files": {
+    ".gitignore": "dc609003e8cee847de80aaa63515a4358a39fae20160cf8b3b4e3fe4aaa5a29a",
+    "README.md": "1b984d5dd8d016c26f32fc936d74571f5bdafc69db229e322ca7e3485aeee407",
+    "LICENSE": "a376001512c0bc8d5b61bf7ea187fbfdadb51a9d902abe4eba8aa1b7663b423e",
+    "SPEC.md": "36ca9e2bb36692a289b470df1125b7dc9b78dc12ca82afb0ccb1ef577d9b3549",
+    "gsc_priority.py": "c231248a437ca72c45c1b36214f859cc317452a0070a93f08346b8510846a6c5",
+    "web.py": "eda5184a92faf326fcdb89922d810dfa9dd4659a8bd00170f68ff3b371167789",
+    "ui/index.html": "cb7d32f091c0de1bacfe778f95d49790a34ee269470e576742ad88cc0a09944b",
+    "ui/app.js": "a14d8ec8b1b621a0e5f7676d775c9f8fbd9f2fbfc99980cb35e879ea5dde8f37",
+    "ui/style.css": "8413536238912f1e0890e87985f84e79ba2838748cd6154254de4a6ba133ead5",
+    "samples/current.csv": "7a814ba18bea597708e1bcecc02a5c1f2aaf8e127ed29758b03a93b9e382c1da",
+    "samples/previous.csv": "ebcc51334530ba9a51fdcced2078e11e574f5e306066622e17c3cfd5ad61f98e",
+    "samples/output.csv": "4277865ed17095820d865acfcc8f53afb5db7234cc60ae996ac20d57e92ee1ef",
+    "samples/expected.json": "0e14ad15ce733fd41d24f28c1c207804ae8c6f78052843d7c33f49af221251d1",
+    "X_POST.md": "1145a22ee0c8ff0cdbf86a3f42cfc5e6091f4f043dfe75e029d00a9f1e519a34",
+    "tests/test_gsc_priority.py": "e3fb092a5c36cfefa9a1a7861cc9a01c188c961f28f128dbfd916093918b7247",
+    "tests/test_web.py": "55572097dbae5a73555fb56bcbcb1da2ebc040c873ef71fe1175933c155362eb",
+    "tests/test_examples.py": "503f37d7289ab8e8af4f2a1b85fc16d4e76889f6f3ba40f3e2f76036f44dd377",
+    "docs/desktop.png": "c96864f72c17cc5b527378f1d013456817f59754b6de1e29085b94806012e76f",
+    "docs/mobile.png": "b6560dfe91e0eb7803b3cd262ba54f3743f052fe0c852049fcd605d2d38fee28",
+    "docs/VALIDATION.md": "cd90a86daf7e50bedb51bef7614a7665038a7262b2a140c177a80c2435cd6d7e"
+  }
+}

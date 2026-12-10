@@ -11,6 +11,14 @@ from gsc_priority import analyze, decode_csv, MAX_ROWS
 
 
 class ExampleTests(unittest.TestCase):
+    def test_input_cannot_be_overwritten_by_cli_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source=Path(directory)/'current.csv';source.write_bytes((ROOT/'samples/current.csv').read_bytes())
+            before=source.read_bytes()
+            result=subprocess.run([sys.executable,'gsc_priority.py',str(source),'--output',str(source)],cwd=ROOT,capture_output=True,text=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertEqual(source.read_bytes(),before)
+
     def test_readme_command_matches_expected_json_and_csv(self):
         with tempfile.TemporaryDirectory() as directory:
             for format in ('json','csv'):

@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "rows": [
     {
       "url": "https://sample.example/seo-guide",
@@ -119,7 +119,7 @@
       "comparison": {
         "clicks_delta": -60,
         "impressions_delta": -1000,
-        "clicks_daily_change_pct": 14.29,
+        "clicks_daily_change_pct": 14.2857,
         "impressions_daily_change_pct": 0.0,
         "ctr_change_pp": 1.0,
         "position_change": 0.0

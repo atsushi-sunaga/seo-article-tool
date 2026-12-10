@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),base=document.querySelector('meta[name=b
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels={candidate:'改善候補',monitor:'経過観察',unknown:'判定不能'};
 let samples=null,result=null,output='';
-const number=(v,suffix='')=>v===null||v===undefined?'未取得':Number(v).toLocaleString('ja-JP',{maximumFractionDigits:2})+suffix;
+const number=(v,suffix='')=>v===null||v===undefined?'未取得':Number(v).toLocaleString('ja-JP',{maximumFractionDigits:4})+suffix;
 async function fileText(file){if(file.size>5*1024*1024)throw new Error('CSVは5 MiB以下にしてください');const raw=await file.arrayBuffer();try{return new TextDecoder('utf-8',{fatal:true}).decode(raw);}catch{return new TextDecoder('shift_jis',{fatal:true}).decode(raw);}}
 function error(message){$('error').textContent=message;$('error').hidden=!message;}
 function render(){

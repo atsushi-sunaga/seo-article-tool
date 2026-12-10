@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import secrets
 from urllib.parse import urlsplit
-from gsc_priority import analyze, export_csv
+from gsc_priority import analyze, export_csv, VERSION
 
 ROOT = Path(__file__).resolve().parent
 BODY_LIMIT = 11 * 1024 * 1024
@@ -33,7 +33,7 @@ class ToolApp:
             if path not in allowed:
                 return reply(404, {'error':'見つかりません'})
             name, mime = allowed[path]
-            raw = (ROOT / name).read_text().replace('__BASE__',self.prefix).replace('__CSRF__',self.csrf).encode()
+            raw = (ROOT / name).read_text().replace('__BASE__',self.prefix).replace('__CSRF__',self.csrf).replace('__VERSION__',VERSION).encode()
             return reply(200, raw, mime + '; charset=utf-8')
         if method != 'POST' or path != '/api/analyze':
             return reply(404, {'error':'見つかりません'})

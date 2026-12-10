@@ -93,5 +93,32 @@ class PriorityTests(unittest.TestCase):
         for options in [{'min_impressions':0},{'ctr_threshold':2},{'current_days':0},{'previous_days':-1}]:
             with self.subTest(options=options),self.assertRaises(ValueError):self.analyze(HEADER,**options)
 
+    def test_broken_quotes_and_empty_export_are_rejected(self):
+        for text in [HEADER+'https://sample.example/a,10,1000,1%,"8\n',HEADER]:
+            with self.subTest(text=text),self.assertRaises(ValueError):self.analyze(text)
+
+    def test_invalid_digit_grouping_is_not_silently_repaired(self):
+        row=self.analyze(HEADER+'https://sample.example/a,1,"1,00",1%,8\n')['rows'][0]
+        self.assertEqual(row['status'],'unknown')
+
+    def test_decline_boundary_uses_unrounded_rate(self):
+        old=HEADER+'https://sample.example/a,100000,1000000,10%,2\n'
+        for clicks,ctr,points in [(80004,'8.0004%',0),(80000,'8%',15)]:
+            with self.subTest(clicks=clicks):
+                row=self.analyze(HEADER+f'https://sample.example/a,{clicks},1000000,{ctr},2\n',old,current_days=28,previous_days=28,same_scope=True)['rows'][0]
+                self.assertEqual(row['score_parts']['decline_review'],points)
+        self.assertEqual(row['comparison']['impressions_delta'],0)
+
+    def test_period_normalization_and_unknown_previous_are_explicit(self):
+        now=HEADER+'https://sample.example/a,10,1000,1%,8\n'
+        old=HEADER+'https://sample.example/a,20,2000,1%,5\n'
+        row=self.analyze(now,old,current_days=14,previous_days=28,same_scope=True)['rows'][0]
+        self.assertEqual(row['comparison']['clicks_daily_change_pct'],0)
+        self.assertEqual(row['comparison']['impressions_daily_change_pct'],0)
+        self.assertEqual(row['comparison']['impressions_delta'],-1000)
+        self.assertEqual(row['comparison']['position_change'],3)
+        for options in [dict(current_days=14,previous_days=28,same_scope=False),dict(current_days=14,same_scope=True)]:
+            self.assertIsNone(self.analyze(now,old,**options)['rows'][0]['comparison'])
+
 
 if __name__=='__main__':unittest.main()

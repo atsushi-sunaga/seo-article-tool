@@ -4,10 +4,11 @@ import csv
 import io
 import json
 import math
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 MAX_BYTES = 5 * 1024 * 1024
 MAX_ROWS = 10000
 ALIASES = {
@@ -32,7 +33,10 @@ def decode_csv(raw):
 
 
 def number(value, integer=False):
-    value = str(value or '').strip().replace(',', '')
+    value = str(value or '').strip()
+    if ',' in value and not re.fullmatch(r'\d{1,3}(?:,\d{3})+(?:\.\d+)?',value):
+        raise ValueError('桁区切りが不正です')
+    value = value.replace(',', '')
     try:
         result = float(value)
     except ValueError:
@@ -42,11 +46,19 @@ def number(value, integer=False):
     return int(result) if integer else result
 
 
+def csv_rows(reader):
+    while True:
+        try: yield next(reader)
+        except StopIteration: return
+        except csv.Error: raise ValueError('CSVの引用符・列の形式を確認してください') from None
+
+
 def parse_csv(text, ctr_unit):
     if len(text.encode('utf-8')) > MAX_BYTES:
         raise ValueError('CSVは5 MiB以下にしてください')
-    reader = csv.DictReader(io.StringIO(text.lstrip('\ufeff')))
-    headers = reader.fieldnames or []
+    reader = csv.DictReader(io.StringIO(text.lstrip('\ufeff')),strict=True)
+    try: headers = reader.fieldnames or []
+    except csv.Error: raise ValueError('CSV見出しの引用符を確認してください') from None
     mapping = {}
     for key, aliases in ALIASES.items():
         matched = [h for h in headers if h and h.strip().lower() in aliases]
@@ -54,7 +66,7 @@ def parse_csv(text, ctr_unit):
             raise ValueError('ページ（URL）単位のCSVが必要です。URL・クリック数・表示回数・CTR・掲載順位の5列を確認してください。比較は期間ごとに別CSVで出力します。')
         mapping[key] = matched[0]
     result = {}
-    for index, raw in enumerate(reader, 1):
+    for index, raw in enumerate(csv_rows(reader), 1):
         if index > MAX_ROWS:
             raise ValueError('CSVは10000行以下にしてください')
         url = str(raw.get(mapping['url']) or '').strip()
@@ -88,6 +100,7 @@ def parse_csv(text, ctr_unit):
             result[url]['errors'].append('同じURLが重複しています。ページ単位で1行に集計してください')
         else:
             result[url] = {'metrics': metrics, 'errors': errors}
+    if not result: raise ValueError('ページのデータ行がありません')
     return result
 
 
@@ -130,8 +143,8 @@ def analyze(current_csv, previous_csv=None, *, min_impressions=100, ctr_threshol
                 comparison = {
                     'clicks_delta': metrics['clicks'] - prior['clicks'],
                     'impressions_delta': metrics['impressions'] - prior['impressions'],
-                    'clicks_daily_change_pct': round((daily / prior_daily - 1) * 100, 2) if prior_daily else None,
-                    'impressions_daily_change_pct': round((metrics['impressions'] / current_days / (prior['impressions'] / previous_days) - 1) * 100, 2),
+                    'clicks_daily_change_pct': round((daily / prior_daily - 1) * 100, 4) if prior_daily else None,
+                    'impressions_daily_change_pct': round((metrics['impressions'] / current_days / (prior['impressions'] / previous_days) - 1) * 100, 4),
                     'ctr_change_pp': round((metrics['ctr'] - prior['ctr']) * 100, 4),
                     'position_change': round(metrics['position'] - prior['position'], 4),
                 }
@@ -141,7 +154,8 @@ def analyze(current_csv, previous_csv=None, *, min_impressions=100, ctr_threshol
         score = None
         if not errors and metrics:
             m = metrics
-            decline = comparison and comparison['clicks_daily_change_pct'] is not None and comparison['clicks_daily_change_pct'] <= -20
+            # 加点の境界は表示用に丸めず、整数の比で判定する。
+            decline = comparison and prior['clicks'] > 0 and 100 * m['clicks'] * previous_days <= 80 * prior['clicks'] * current_days
             parts = {'exposure': round(min(40, 10 * math.log10(m['impressions'])), 2),
                      'ctr_review': 30 if m['position'] <= 10 and m['ctr'] < ctr_threshold else 0,
                      'rank_review': 15 if 4 <= m['position'] <= 20 else 0,
@@ -201,6 +215,9 @@ def main():
     parser.add_argument('--format', choices=['csv', 'json'], default='csv')
     args = parser.parse_args()
     try:
+        for source in (args.current,args.previous):
+            if source and (args.output.resolve()==source.resolve() or args.output.exists() and source.exists() and args.output.samefile(source)):
+                raise ValueError('出力先に入力CSVと同じファイルは指定できません')
         result = analyze(decode_csv(args.current.read_bytes()), decode_csv(args.previous.read_bytes()) if args.previous else None,
             current_days=args.current_days, previous_days=args.previous_days, same_scope=args.same_scope,
             ctr_unit=args.ctr_unit, min_impressions=args.min_impressions, ctr_threshold=args.ctr_threshold)
