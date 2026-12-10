@@ -1,6 +1,8 @@
 """Public Vercel endpoint: processes CSV only in request memory, without DB or logs."""
 from http.server import BaseHTTPRequestHandler
-import json, csv
+import json, csv, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gsc_priority import analyze, export_csv
 
 MAX_BODY = 11 * 1024 * 1024
@@ -37,7 +39,6 @@ class handler(BaseHTTPRequestHandler):
         self.send_header('Content-Type','application/json; charset=utf-8')
         self.send_header('Cache-Control','no-store')
         self.send_header('X-Content-Type-Options','nosniff')
-        self.send_header('Access-Control-Allow-Origin','null')
         self.send_header('Content-Length',str(len(data)))
         self.end_headers()
         self.wfile.write(data)
